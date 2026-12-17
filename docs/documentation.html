@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherGit — Documentation</title>
+    <style>
+        :root {
+            --paper: #f7f3ec;
+            --ink: #1a1a1a;
+            --ink-soft: #5a564f;
+            --line: #d9d2c5;
+            --accent: #2d6a4f;
+            --code-bg: #ece7dc;
+            --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+            --mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+            --maxw: 820px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--serif);
+            font-size: 18px;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ---------- Navbar ---------- */
+        .navbar {
+            border-bottom: 1px solid var(--line);
+            background: var(--paper);
+        }
+        .nav-container {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+        .logo {
+            font-family: var(--serif);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--ink);
+            text-decoration: none;
+            letter-spacing: -0.01em;
+        }
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 1.75rem;
+            list-style: none;
+        }
+        .nav-links a {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            color: var(--ink-soft);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .nav-links a:hover { color: var(--ink); }
+        .nav-links a.active {
+            color: var(--ink);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 2px;
+        }
+
+        /* ---------- Main ---------- */
+        main {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 3rem 1.5rem 4rem;
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 2.5rem;
+        }
+        .hero .badge {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--ink-soft);
+            margin-bottom: 1.25rem;
+            display: block;
+        }
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: 2.6rem;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+        .hero .subtitle {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--ink-soft);
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            color: var(--ink-soft);
+            font-size: 1rem;
+        }
+
+        /* ---------- Sections ---------- */
+        section {
+            margin-bottom: 2.5rem;
+        }
+        section h3 {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--ink-soft);
+            margin-bottom: 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--line);
+        }
+        section p {
+            margin-bottom: 1rem;
+        }
+
+        /* ---------- Tables ---------- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--serif);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        th, td {
+            padding: 0.55rem 0.4rem;
+            text-align: left;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+        th {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-soft);
+        }
+
+        /* ---------- Code ---------- */
+        pre {
+            background: var(--code-bg);
+            padding: 1rem 1.15rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            line-height: 1.65;
+            border-left: 3px solid var(--accent);
+        }
+        code {
+            font-family: var(--mono);
+        }
+        p code, li code, td code {
+            background: var(--code-bg);
+            padding: 0.08rem 0.35rem;
+            font-size: 0.88em;
+        }
+
+        /* ---------- Links ---------- */
+        a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        a:hover { color: var(--ink); }
+
+        /* ---------- Vertical resource list ---------- */
+        .resource-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .resource-list li {
+            padding: 0.9rem 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .resource-list li:last-child {
+            border-bottom: none;
+        }
+        .resource-list .resource-name {
+            display: block;
+            font-family: var(--serif);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink);
+            text-decoration: none;
+            margin-bottom: 0.15rem;
+        }
+        .resource-list .resource-name:hover {
+            color: var(--accent);
+        }
+        .resource-list .resource-desc {
+            display: block;
+            font-family: var(--serif);
+            font-size: 0.9rem;
+            color: var(--ink-soft);
+            margin-bottom: 0.25rem;
+        }
+        .resource-list .resource-url {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .resource-list .resource-url:hover {
+            color: var(--ink);
+            text-decoration: underline;
+        }
+
+        /* ---------- Lists ---------- */
+        ul { padding-left: 1.4rem; margin-bottom: 1rem; }
+        li { margin: 0.25rem 0; }
+
+        /* ---------- Note box ---------- */
+        .note {
+            border-left: 3px solid var(--accent);
+            padding: 0.75rem 1rem;
+            background: var(--code-bg);
+            font-size: 0.95rem;
+            color: var(--ink-soft);
+            margin: 1.25rem 0;
+        }
+
+        /* ---------- Table of contents ---------- */
+        .toc {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .toc li {
+            padding: 0.4rem 0;
+            border-bottom: 1px dotted var(--line);
+        }
+        .toc a {
+            text-decoration: none;
+            color: var(--ink);
+        }
+        .toc a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            border-top: 1px solid var(--line);
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            color: var(--ink-soft);
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        footer a {
+            color: var(--ink-soft);
+            text-decoration: none;
+        }
+        footer a:hover { color: var(--accent); }
+
+        /* ---------- Footer (full) ---------- */
+        .footer {
+            border-top: 1px solid var(--line);
+            background: #1a1a1a;
+            color: #d9d2c5;
+            padding: 2.5rem 1.5rem 1rem;
+            margin-top: 3rem;
+            text-align: left;
+        }
+        .footer-container {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-brand h3 {
+            font-family: var(--serif);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-transform: none;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .footer-brand p {
+            font-family: var(--serif);
+            font-size: 0.9rem;
+            color: #a8a095;
+            line-height: 1.6;
+        }
+        .footer-section h3 {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #a8a095;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .footer-section li {
+            margin: 0.3rem 0;
+        }
+        .footer-section a {
+            font-family: var(--serif);
+            font-size: 0.9rem;
+            color: #d9d2c5;
+            text-decoration: none;
+        }
+        .footer-section a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+        .footer-bottom {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding-top: 1rem;
+            border-top: 1px solid #333333;
+            text-align: left;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: #7a7268;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .footer-bottom a {
+            color: #a8a095;
+            text-decoration: none;
+        }
+        .footer-bottom a:hover {
+            color: #ffffff;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 680px) {
+            body { font-size: 16px; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Aether<span>Git</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="documentation.html" class="active">Documentation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero">
+            <span class="badge">Reference · v1.0.0</span>
+            <h1>Documentation</h1>
+            <p class="subtitle">A complete reference for AetherGit — architecture, formal definitions, caching topology, and validation</p>
+            <p>Published research. AetherGit is at v1.0.0. The manuscript is published on Zenodo. No empirical work has been performed.</p>
+        </div>
+
+        <section>
+            <h3>Table of Contents</h3>
+            <ul class="toc">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#definitions">Formal Definitions</a></li>
+                <li><a href="#pillars">Architectural Pillars</a></li>
+                <li><a href="#topology">Caching Topology</a></li>
+                <li><a href="#validation">Validation</a></li>
+                <li><a href="#scope">Scope & Limits</a></li>
+                <li><a href="#citation">Citation</a></li>
+            </ul>
+        </section>
+
+        <section id="overview">
+            <h3>Overview</h3>
+            <p><strong>AetherGit</strong> is a high-throughput, always-online version control framework designed specifically for agentic software engineering. By decoupling incremental changesets from recursively computed derived metadata and enforcing strict client-server asymmetry, AetherGit eliminates repository packfiles, lock-heavy merge queues, and full history fetching.</p>
+            <table>
+                <tr><th>Field</th><th>Value</th></tr>
+                <tr><td>Full title</td><td>AetherGit: Scalable Source Control for Autonomous AI Agents</td></tr>
+                <tr><td>Version</td><td>1.0.0</td></tr>
+                <tr><td>Stage</td><td>Formalization · Research Paper</td></tr>
+                <tr><td>License</td><td>MIT (code) · CC-BY-4.0 (docs, manuscript)</td></tr>
+                <tr><td>Domain</td><td>Computer Science / Software Engineering</td></tr>
+                <tr><td>DOI</td><td>10.5281/zenodo.23966896</td></tr>
+            </table>
+            <p><em>"Adapting version control infrastructure to the reality of autonomous AI agents requires a fundamental paradigm shift away from decentralized, offline-first architectures."</em></p>
+        </section>
+
+        <section id="definitions">
+            <h3>Formal Definitions</h3>
+
+            <p><strong>Definition 1 — Repository State Space.</strong> Let the repository history be represented as a Directed Acyclic Graph (DAG) <code>G = (V, E)</code>, where <code>V = {c₀, c₁, c₂, …}</code> corresponds to the set of immutable changesets, and <code>E ⊂ V × V</code> defines explicit parent-child derivation dependencies.</p>
+
+            <p>Unlike traditional VCS where a node encapsulates a full pointer structure to an entire file tree, a changeset in AetherGit is strictly defined as a delta-tuple over content-addressed storage blobs:</p>
+
+            <pre>cᵢ = ⟨P(cᵢ), Δᵢ, tᵢ, sigᵢ⟩</pre>
+
+            <p>Where:</p>
+            <ul>
+                <li><code>P(cᵢ) = {p₁, p₂, …, pₖ} ⊂ V</code> = ordered set of parent changesets</li>
+                <li><code>tᵢ</code> = monotonic logical timestamp</li>
+                <li><code>sigᵢ</code> = agent cryptographically signed identity</li>
+                <li><code>Δᵢ = {(path, hash(B)) | path ∈ Ω, B ∈ Blobs}</code> = localized modification delta set</li>
+            </ul>
+
+            <p><strong>Definition 2 — Recursive Derived State.</strong> For any derived data domain D, the state <code>D(cᵢ)</code> associated with changeset <code>cᵢ</code> is uniquely specified by the recursive composition function <code>Φ_D</code> over its immediate parent set:</p>
+
+            <pre>D(cᵢ) = Φ_D({D_p | p ∈ P(cᵢ)}, Δᵢ)</pre>
+
+            <p><strong>Definition 3 — Cache Hit Probability.</strong> Given an always-online client topology featuring a tiered hierarchy of regional edge caches (<code>C₁</code>), node daemons (<code>C₂</code>), and authoritative storage (<code>S</code>), the probability <code>P(Hit)</code> of resolving tree objects without querying the authoritative storage tier is bounded by:</p>
+
+            <pre>P(Hit) = 1 − ∏_{k=1}^{N}(1 − h_k) ≥ 1 − ε</pre>
+
+            <p>Because content addressing enforces strict immutability:</p>
+
+            <pre>∂ CacheState / ∂ Time = 0   (for all materialized objects)</pre>
+        </section>
+
+        <section id="pillars">
+            <h3>Architectural Pillars</h3>
+            <table>
+                <tr><th>Pillar</th><th>Description</th><th>Status</th></tr>
+                <tr><td>Client-Server Asymmetry</td><td>Server performs all history calculations; client is bounded cache.</td><td>Specified</td></tr>
+                <tr><td>Sparse &amp; Virtualized Checkouts</td><td>On-demand file materialization; zero disk I/O for unread directories.</td><td>Specified</td></tr>
+                <tr><td>Lock-Free Changesets</td><td>Distributed WAL + CAS primitives; no global reference locks.</td><td>Specified</td></tr>
+                <tr><td>Tiered Cache Topology</td><td>Node daemons + regional caches + authoritative storage.</td><td>Specified</td></tr>
+            </table>
+        </section>
+
+        <section id="topology">
+            <h3>Caching Topology</h3>
+            <p>AetherGit employs a three-tier hierarchy:</p>
+            <table>
+                <tr><th>Tier</th><th>Component</th><th>Role</th></tr>
+                <tr><td>C₁</td><td>Node-Local Daemon</td><td>Local cache &amp; disk layout</td></tr>
+                <tr><td>C₂</td><td>Regional Cache</td><td>Tiered in-memory cache</td></tr>
+                <tr><td>S</td><td>Authoritative Server</td><td>Spanner DB / Distributed Blob Store</td></tr>
+            </table>
+            <p>The probability of resolving tree objects without querying the authoritative storage tier is bounded by <code>P(Hit) = 1 − ∏(1 − h_k) ≥ 1 − ε</code>. Because content addressing enforces strict immutability, cache invalidation overhead is strictly zero.</p>
+        </section>
+
+        <section id="validation">
+            <h3>Validation</h3>
+            <table>
+                <tr><th>Check</th><th>Result</th></tr>
+                <tr><td>Formal Definitions</td><td>3 (all defined)</td></tr>
+                <tr><td>Architectural Pillars</td><td>4 (all specified)</td></tr>
+                <tr><td>Performance Theorems</td><td>2 (O(|Δ|), P(Hit) ≥ 1−ε)</td></tr>
+                <tr><td>Open Research Questions</td><td>2 (OQ1, OQ2)</td></tr>
+                <tr><td>Empirical Evaluation</td><td>Not executed</td></tr>
+                <tr><td>Causal Claims</td><td>None (formal analysis only)</td></tr>
+            </table>
+        </section>
+
+        <section id="scope">
+            <h3>Scope &amp; Limits</h3>
+            <p><strong>What AetherGit supports:</strong></p>
+            <ul>
+                <li>Formal repository state space (DAG topology).</li>
+                <li>Recursive derived state calculus.</li>
+                <li>Probabilistic cache hit bounds.</li>
+                <li>Four architectural pillars.</li>
+                <li>Open manuscript (CC-BY-4.0) and open code (MIT).</li>
+            </ul>
+            <p><strong>What AetherGit does not support:</strong></p>
+            <ul>
+                <li>Empirical benchmarking against hyper-scale monorepos (not executed).</li>
+                <li>Causal claims (formal analysis only).</li>
+                <li>Human evaluation.</li>
+            </ul>
+            <p><strong>Design philosophy.</strong> AetherGit is a research paper, not a predictive model or a policy tool. Its purpose is to specify an architecture precise enough to be tested against actual agentic workloads — not to make forecasts or normative claims.</p>
+        </section>
+
+        <section id="citation">
+            <h3>Citation</h3>
+            <p><strong>APA:</strong> Baladi, S. (2026). <em>AetherGit: Scalable Source Control for Autonomous AI Agents</em> (Version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.23966896</p>
+            <pre>@techreport{baladi2026aethergit,
+  author       = {Baladi, Samir},
+  title        = {AetherGit: Scalable Source Control for Autonomous AI Agents},
+  institution  = {Ronin Institute / Rite of Renaissance},
+  type         = {Research Paper},
+  year         = {2026},
+  month        = {November},
+  version      = {1.0.0},
+  doi          = {10.5281/zenodo.23966896},
+  url          = {https://doi.org/10.5281/zenodo.23966896}
+}</pre>
+        </section>
+
+        <div class="note">
+            <strong>Status note:</strong> No empirical work has been performed under this protocol. The three formal definitions, four architectural pillars, and probabilistic bounds are analytical proposals, not empirically validated categories.
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section footer-brand">
+                <h3>AetherGit</h3>
+                <p>Scalable Source Control for Autonomous AI Agents. A high-throughput, always-online version control framework designed for agentic software engineering.</p>
+                <p style="margin-top: 1rem; font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;">Version 1.0.0 · November 2026</p>
+                <p style="margin-top: 0.25rem;"><a href="https://orcid.org/0009-0003-8903-0029">ORCID: 0009-0003-8903-0029</a></p>
+                <p style="margin-top: 0.25rem;"><a href="mailto:gitdeeper@gmail.com">gitdeeper@gmail.com</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="documentation.html">Documentation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Code Repositories</h3>
+                <ul>
+                    <li><a href="https://github.com/gitdeeper15/AetherGit">GitHub (Primary)</a></li>
+                    <li><a href="https://gitlab.com/gitdeeper15/AetherGit">GitLab</a></li>
+                    <li><a href="https://codeberg.org/gitdeeper15/AetherGit">Codeberg</a></li>
+                    <li><a href="https://bitbucket.org/gitdeeper15/AetherGit">Bitbucket</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="https://doi.org/10.5281/zenodo.23966896">Zenodo DOI</a></li>
+                    <li><a href="https://osf.io/zk532">OSF Registration</a></li>
+                    <li><a href="https://doi.org/10.6084/m9.figshare.34922532">Figshare Archive</a></li>
+                    <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID Profile</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© AetherGit 2026 | All rights reserved</p>
+            <p style="margin-top: 0.5rem;">
+                <a href="https://github.com/gitdeeper15/AetherGit">GitHub</a> ·
+                <a href="https://gitlab.com/gitdeeper15/AetherGit">GitLab</a> ·
+                <a href="https://orcid.org/0009-0003-8903-0029">ORCID</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

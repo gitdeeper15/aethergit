@@ -1,0 +1,274 @@
+/* ============================================================
+   AetherGit — Terminal Monochrome
+   ============================================================ */
+
+:root {
+    --bg: #f4f4f4;
+    --paper: #ffffff;
+    --ink: #111111;
+    --ink-soft: #555555;
+    --line: #dddddd;
+    --line-strong: #bbbbbb;
+    --accent: #0a7a4f;
+    --code-bg: #f0f0f0;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    --maxw: 1100px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-mono);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    z-index: 1000;
+}
+.nav-container {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.logo {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink);
+    text-decoration: none;
+}
+.logo span { color: var(--accent); }
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+}
+.nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.active {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+}
+
+/* ---------- Layout ---------- */
+main {
+    padding-top: 64px;
+}
+.container {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 3rem 1.5rem 2rem;
+    border-bottom: 1px solid var(--line);
+}
+.hero h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+.hero .subtitle {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+}
+.hero p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+}
+
+/* ---------- Badge ---------- */
+.badge {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.card h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+}
+
+/* ---------- Stat cards ---------- */
+.stat-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 1.25rem;
+    text-align: left;
+}
+.stat-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+}
+.stat-card small {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+}
+
+/* ---------- Grids ---------- */
+.grid-2, .grid-3, .grid-4 {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* ---------- Tables ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+th, td {
+    padding: 0.6rem 0.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+th {
+    font-weight: 700;
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* ---------- Code ---------- */
+pre {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    padding: 0.9rem 1rem;
+    overflow-x: auto;
+    margin: 0.9rem 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+code {
+    font-family: var(--font-mono);
+}
+p code, li code, td code {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    padding: 0.05rem 0.3rem;
+    font-size: 0.85em;
+    color: var(--ink);
+}
+
+/* ---------- Links ---------- */
+a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+a:hover { color: var(--accent); }
+
+/* ---------- Lists ---------- */
+ul { padding-left: 1.2rem; }
+li { margin: 0.2rem 0; }
+
+/* ---------- Footer ---------- */
+.footer {
+    background: #ebebeb;
+    border-top: 1px solid var(--line);
+    margin-top: 3rem;
+    padding: 2rem 1.5rem 1rem;
+}
+.footer-container {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.footer-section h3 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.footer-section p { color: var(--ink-soft); font-size: 0.82rem; }
+.footer-section ul { list-style: none; padding: 0; }
+.footer-section li { margin: 0.2rem 0; }
+.footer-section a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.82rem;
+}
+.footer-section a:hover { color: var(--ink); text-decoration: underline; }
+.footer-bottom {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    text-align: center;
+}
+.footer-bottom a { color: var(--ink-soft); text-decoration: none; }
+.footer-bottom a:hover { color: var(--ink); text-decoration: underline; }
+
+/* ---------- Status ---------- */
+.status-ok { color: var(--accent); font-weight: 700; }
+.status-pending { color: #8a6d00; font-weight: 700; }
+.status-none { color: #a02020; font-weight: 700; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 680px) {
+    .nav-links { display: none; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .hero { padding: 2rem 1rem 1.5rem; }
+    .container { padding: 1.5rem 1rem; }
+}
