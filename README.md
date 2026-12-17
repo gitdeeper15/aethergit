@@ -472,4 +472,5 @@ copies or substantial portions of the Software.
 
 AetherGit — Initial Program Manuscript v1.0.0
 © 2026 Samir Baladi — Ronin Institute / Rite of Renaissance — MIT License
-Zenodo: 10.5281/zenodo.23966896 | Official Site: aethergit.netlify.app | PyPI: aethergit
+Zenodo: 10.5281/zenodo.23966896 | Official Site (primary): https://gitdeeper15.github.io/aethergit/
+Official Site (backup): https://aethergit.netlify.app/ | PyPI: aethergit
